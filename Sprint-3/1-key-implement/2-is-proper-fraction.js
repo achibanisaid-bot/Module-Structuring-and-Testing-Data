@@ -8,10 +8,13 @@
 // write one test at a time, and make it pass, build your solution up methodically
 
 function isProperFraction(numerator, denominator) {
-    if (numerator < denominator) return true;
+    if (denominator === 0) return false; 
+    
+    return Math.abs(numerator) < Math.abs(denominator);
 }
 
 // here's our helper again
+
 function assertEquals(actualOutput, targetOutput) {
   console.assert(
     actualOutput === targetOutput,
@@ -40,14 +43,28 @@ assertEquals(improperFraction, false);
 // target output: true
 // Explanation: The fraction -4/7 is a proper fraction because the absolute value of the numerator (4) is less than the denominator (7). The function should return true.
 const negativeFraction = isProperFraction(-4, 7);
-// ====> complete with your assertion
-
+assertEquals(negativeFraction, true);
 // Equal Numerator and Denominator check:
 // Input: numerator = 3, denominator = 3
 // target output: false
 // Explanation: The fraction 3/3 is not a proper fraction because the numerator is equal to the denominator. The function should return false.
 const equalFraction = isProperFraction(3, 3);
-// ====> complete with your assertion
-
+assertEquals(equalFraction, false);
 // Stretch:
 // What other scenarios could you test for?
+// --- STRETCH TESTS ---
+// Stretch 1: Numerator is zero
+const zeroNumerator = isProperFraction(0, 5);
+assertEquals(zeroNumerator, true);
+
+// Stretch 2: Both numbers are negative
+const bothNegative = isProperFraction(-3, -4);
+assertEquals(bothNegative, true);
+
+// Stretch 3: Negative denominator
+const negativeDenominator = isProperFraction(3, -5);
+assertEquals(negativeDenominator, true);
+
+// Stretch 4: Division by zero safety check
+const divisionByZero = isProperFraction(5, 0);
+assertEquals(divisionByZero, false);
